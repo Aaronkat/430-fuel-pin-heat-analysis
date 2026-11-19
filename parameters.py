@@ -16,5 +16,10 @@ Q = 1                #Linear Heat Generation Rate of the fuel (W/m)
 #Dirichlet BC
 T_s = 0              #Outer cladding surface temperature (K)
 
+#Initial mesh & Refinement
+n = 160              #Initial number of cells per direction within the CCFV method
+#Add some sort of initial parameter here when you make the FEM solver
+n_ref = 5            #How many times the two solvers will be refined
+
 
 #Note: Remember to change Source and Dirichlet BC values after done testing convergence
