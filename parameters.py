@@ -11,10 +11,10 @@ k_gap  = 0.3         #Thermal Conductivity of the gap      (W/m-K)
 k_clad = 16.0        #Thermal Conductivity of the cladding (W/m-K)
 
 #Source Parameter
-Q = 1                #Linear Heat Generation Rate of the fuel (W/m)
+Q = 17.9*10**3         #Linear Heat Generation Rate of the fuel (W/m)
 
 #Dirichlet BC
-T_s = 0              #Outer cladding surface temperature (K)
+T_s = 600              #Outer cladding surface temperature (K)
 
 #Initial mesh & Refinement
 n = 160              #Initial number of cells per direction within the CCFV method
