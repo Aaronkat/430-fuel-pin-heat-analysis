@@ -31,21 +31,3 @@ def T_analytical(r):
 
     #Returns the complete temperature profile
     return T
-
-
-#This is a check to make sure the analytical solution is producing the correct output. Only runs this part of the code if the .py file is directly ran
-if __name__ == "__main__":
-    import matplotlib.pyplot as plt
-
-    r = np.linspace(0, p.R_out, 500)        # 500 radii from center to clad surface
-    T = T_analytical(r)
-
-    plt.plot(r * 1e3, T)                    # r in mm
-    plt.axvline(p.R_fuel * 1e3, color="gray", ls="--")   # fuel-gap interface
-    plt.axvline(p.R_in * 1e3, color="gray", ls="--")     # gap-clad interface
-    plt.xlabel("r (mm)")
-    plt.ylabel("T (K)")
-    plt.show()
-    
-
-

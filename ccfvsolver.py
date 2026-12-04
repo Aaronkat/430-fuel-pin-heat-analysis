@@ -91,31 +91,4 @@ def ccfvsolver(n):
     T_fvgrid = ccfv_core(h, k, src, cell_id, N, p.T_s)
     return T_fvgrid, h, R, mat
 
-#AI genned test portion cuz i like heat maps
-if __name__ == "__main__":
-    import matplotlib.pyplot as plt
-
-    n = 160
-    T, h, R, mat = ccfvsolver(n)
-
-    edges = np.linspace(-p.R_out, p.R_out, n + 1) * 1e3      #cell edges in mm
-    t = np.linspace(0, 2*np.pi, 600)                          #angles for drawing the true interfaces
-
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5))
-    for ax, zoom in zip(axes, [False, True]):
-        im = ax.pcolormesh(edges, edges, T.T, cmap="inferno")   #.T: plot expects [y, x]
-        for Rr in (p.R_fuel, p.R_in, p.R_out):                  #true interface circles
-            ax.plot(Rr*np.cos(t)*1e3, Rr*np.sin(t)*1e3, color="cyan", lw=0.6)
-        ax.set_aspect("equal")
-        ax.set_xlabel("x (mm)")
-        ax.set_ylabel("y (mm)")
-        if zoom:
-            ax.set_xlim(2.6, 3.6)
-            ax.set_ylim(2.6, 3.6)
-            ax.set_title("Zoom on gap (cyan = true interfaces)")
-        else:
-            ax.set_title(f"CCFV temperature, n = {n}")
-    fig.colorbar(im, ax=axes, label="T (K)")
-    plt.show()
-
 

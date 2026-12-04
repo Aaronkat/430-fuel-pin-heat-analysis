@@ -81,33 +81,5 @@ def femsolver(level):
 
     return T, nodes, tris, mat
 
-if __name__ == "__main__":
-    import matplotlib.pyplot as plt
-
-    level = 4
-    T, nodes, tris, mat = femsolver(level)
-
-    x = nodes[:,0] * 1e3                         #node coordinates in mm
-    y = nodes[:,1] * 1e3
-    t = np.linspace(0, 2*np.pi, 600)             #angles for drawing the true interfaces
-
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-    for ax, zoom in zip(axes, [False, True]):
-        im = ax.tripcolor(x, y, tris, T, shading="gouraud", cmap="inferno")   #linear inside each triangle, like P1
-        for Rr in (p.R_fuel, p.R_in, p.R_out):                                 #true interface circles
-            ax.plot(Rr*np.cos(t)*1e3, Rr*np.sin(t)*1e3, color="cyan", lw=0.6)
-        ax.set_aspect("equal")
-        ax.set_xlabel("x (mm)")
-        ax.set_ylabel("y (mm)")
-        if zoom:
-            ax.triplot(x, y, tris, color="white", lw=0.3, alpha=0.6)           #show the mesh in the zoom
-            ax.set_xlim(2.6, 3.6)
-            ax.set_ylim(2.6, 3.6)
-            ax.set_title("Zoom on gap (white = mesh)")
-        else:
-            ax.set_title(f"P1 FEM temperature, level {level}")
-    fig.colorbar(im, ax=axes, label="T (K)")
-    plt.show()
-
 
 

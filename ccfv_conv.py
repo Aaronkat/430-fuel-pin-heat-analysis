@@ -36,35 +36,3 @@ def ccfv_convergence(n0,n_ref):
         ccfv_errors[k,4] = T_npeak #Records peak temp from ccfv
 
     return ccfv_errors
-
-#AI stuff used to verify cuz I can't be bothered to make plots myself
-if __name__ == "__main__":
-    import matplotlib.pyplot as plt
-
-    plt.figure(figsize=(9, 5))
-    r = ccfv_convergence(p.n, p.n_ref)
-    N, h, l2, linf, peak = r[:,0], r[:,1], r[:,2], r[:,3], r[:,4]
-
-    #Relative errors (dimensionless): divide by the total temperature rise
-    T0 = T_analytical(np.array([0.0]))[0]
-    rise = T0 - p.T_s
-    errors = {"L2 (RMS)": l2 / (h * np.sqrt(N)) / rise,   #h^2-weighted L2 -> RMS, in K
-              "L-inf":    linf / rise,
-              "Peak T":   np.abs(peak - T0) / rise}
-
-    for name, e in errors.items():
-        order = np.polyfit(np.log(h), np.log(e), 1)[0]      #slope of the log-log line
-        plt.loglog(h*1e6, e, "o-", label=f"{name}, observed order {order:.2f}")
-
-    #Reference slopes, anchored at the coarsest L-inf point
-    e0 = errors["L-inf"][0]
-    plt.loglog(h*1e6, e0*(h/h[0]),    "k--", lw=1, label="slope 1")
-    plt.loglog(h*1e6, e0*(h/h[0])**2, "k:",  lw=1, label="slope 2")
-
-    plt.xlabel("cell width h (um)")
-    plt.ylabel("error / (T_max - T_s)")
-    plt.title("CCFV convergence vs analytic solution")
-    plt.legend(loc="upper left", bbox_to_anchor=(1.02, 1))   #legend outside, to the right
-    plt.tight_layout()
-    plt.savefig("ccfv_convergence.png", dpi=150)
-    plt.show()
